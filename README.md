@@ -28,10 +28,11 @@ There was a second mistake. The list was cut to the 10 nearest aircraft *before*
 
 ```mermaid
 flowchart LR
-    A[Receiver 1] --> J[radar.py]
-    B[Receiver 2] --> R[relay.py] --> J
+    A[Receiver 1] --> J["radar.py"]
+    B[Receiver 2] --> R["relay.py"]
+    R --> J
     J --> D[(Daily records)]
-    J --> F[/aircraft.json/]
+    J --> F["aircraft.json"]
     F --> P[Web page]
 ```
 

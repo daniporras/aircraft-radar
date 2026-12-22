@@ -28,10 +28,11 @@ Había un segundo fallo. La lista se recortaba a los 10 aviones más cercanos *a
 
 ```mermaid
 flowchart LR
-    A[Receptor 1] --> J[radar.py]
-    B[Receptor 2] --> R[relay.py] --> J
+    A[Receptor 1] --> J["radar.py"]
+    B[Receptor 2] --> R["relay.py"]
+    R --> J
     J --> D[(Récords del día)]
-    J --> F[/aircraft.json/]
+    J --> F["aircraft.json"]
     F --> P[Página web]
 ```
 
