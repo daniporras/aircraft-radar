@@ -1,0 +1,23 @@
+# systemd unit: runs the radar with its own user and little else.
+[Unit]
+Description=Aircraft radar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=aircraft-radar
+Environment="RADAR_SOURCES=http://receiver-one.lan:8080/data/aircraft.json http://receiver-two.lan:8080/data/aircraft.json"
+Environment=RADAR_HOME=40.4,-3.7
+Environment=RADAR_DB=/var/lib/aircraft-radar/radar.sqlite3
+ExecStart=/usr/bin/python3 /opt/aircraft-radar/radar.py
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target
